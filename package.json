@@ -1,0 +1,20 @@
+{
+  "name": "ai-weekly",
+  "private": true,
+  "type": "module",
+  "description": "AI 週報靜態網站",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve --port=8080",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  },
+  "dependencies": {
+    "@fontsource/noto-serif-tc": "^5.3.1"
+  }
+}

@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: AI 週報
+description: 一份關於人工智慧的閱讀筆記。
+ogType: website
+---
+<header class="masthead masthead--home">
+  <h1 class="wordmark">AI 週報</h1>
+  <p class="tagline">一份關於人工智慧的閱讀筆記。</p>
+  <div class="rules" aria-hidden="true"></div>
+</header>
+
+{% if collections.issues.length %}
+  <ul class="toc">
+    {% for issue in collections.issues %}
+      <li>
+        <a href="{{ issue.url | url }}">
+          <p class="toc-meta">
+            <span class="toc-no">第 {{ issue.data.issueNumber }} 期</span>
+            <span class="toc-dot" aria-hidden="true">·</span>
+            <time datetime="{{ issue.data.isoDate }}">{{ issue.data.readableDate }}</time>
+          </p>
+          {% if issue.data.displayTitle %}
+            <h2 class="toc-title">{{ issue.data.displayTitle }}</h2>
+            {% if issue.data.themeLead %}
+              <p class="toc-dek">{{ issue.data.themeLead }}</p>
+            {% endif %}
+          {% else %}
+            <h2 class="toc-title">{{ issue.data.themeLead or ("第 " ~ issue.data.issueNumber ~ " 期") }}</h2>
+          {% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty">尚無刊出的期數。</p>
+{% endif %}
