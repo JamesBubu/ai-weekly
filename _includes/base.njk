@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ documentTitle or title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="https://jamesbubu.github.io{{ page.url | url }}">
+  <meta property="og:site_name" content="AI 週報">
+  <meta property="og:title" content="{{ documentTitle or title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://jamesbubu.github.io{{ page.url | url }}">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/fonts/noto-serif-tc-chinese-400.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/fonts/noto-serif-tc-latin-400.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/site.css' | url }}">
+</head>
+<body>
+  <a class="skip" href="#content">跳至本文</a>
+  <div class="wrap">
+    <main id="content">
+      {{ content | safe }}
+    </main>
+    <footer class="colophon">
+      <p>AI 週報</p>
+    </footer>
+  </div>
+</body>
+</html>

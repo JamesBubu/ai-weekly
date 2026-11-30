@@ -1,0 +1,36 @@
+---
+layout: base.njk
+---
+<header class="masthead masthead--issue">
+  <a class="wordmark" href="{{ '/' | url }}">AI 週報</a>
+  <div class="rules" aria-hidden="true"></div>
+  {% if displayTitle %}
+    <p class="issue-no">第 {{ issueNumber }} 期</p>
+    <p class="issue-date"><time datetime="{{ isoDate }}">{{ readableDate }}</time></p>
+    <h1 class="issue-title">{{ displayTitle }}</h1>
+  {% else %}
+    <h1 class="issue-no">第 {{ issueNumber }} 期</h1>
+    <p class="issue-date"><time datetime="{{ isoDate }}">{{ readableDate }}</time></p>
+  {% endif %}
+</header>
+
+<article class="prose">
+  {{ content | safe }}
+</article>
+
+<nav class="issue-nav" aria-label="期數">
+  {% set neighbors = collections.issues | neighbors(page.url) %}
+  <div class="issue-nav-links">
+    {% if neighbors.older %}
+      <a class="older" href="{{ neighbors.older.url | url }}">上一期</a>
+    {% else %}
+      <span></span>
+    {% endif %}
+    <a class="home" href="{{ '/' | url }}">目錄</a>
+    {% if neighbors.newer %}
+      <a class="newer" href="{{ neighbors.newer.url | url }}">下一期</a>
+    {% else %}
+      <span></span>
+    {% endif %}
+  </div>
+</nav>
