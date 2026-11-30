@@ -42,7 +42,6 @@ if (!index.includes('href="/ai-weekly/issues/0000-2026-11-30/"')) {
 
 const phrases = [
   "用程式呼叫 MCP，而不是把工具定義整包塞進上下文",
-  "狀態：草稿，供審稿",
   "本期「新聞與觀點」無條目，該欄從缺。",
   "批判思考不會自動發生",
   "Uber 怎麼評測一個月超過 100 萬次的 skill 呼叫",
@@ -55,6 +54,10 @@ const phrases = [
 
 for (const phrase of phrases) {
   if (!issue.includes(phrase)) fail(`第 0 期頁面缺少原文：${phrase}`);
+}
+
+if (source.includes("狀態：草稿，供審稿") || issue.includes("狀態：草稿，供審稿")) {
+  fail("第 0 期不應再出現「狀態：草稿，供審稿」");
 }
 
 if (!issue.includes('href="/ai-weekly/"')) fail("第 0 期沒有回到首頁的連結");
