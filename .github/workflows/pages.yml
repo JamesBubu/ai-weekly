@@ -38,6 +38,9 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          # 倉庫尚未開啟 Pages 時，用 workflow 的 token 啟用，來源為 GitHub Actions。
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -61,7 +61,7 @@ npm run check
 1. 打開 GitHub 上這個 repo 的 **Settings → Pages**。
 2. 在 **Build and deployment** 的 **Source** 選擇 **GitHub Actions**（不要選 Deploy from a branch）。
 3. 把含有 `.github/workflows/pages.yml` 的提交推上 `main`。
-4. 到 **Actions** 看「Deploy GitHub Pages」跑完。
+4. 到 **Actions** 看「Deploy GitHub Pages」跑完。workflow 裡的 `actions/configure-pages` 設了 `enablement: true`，token 有權限時會一併把來源設成 GitHub Actions。若這一步報錯說 Pages 還沒開啟，回到上面的 Settings 手動選一次，再重跑 workflow。
 5. 網站網址是 https://jamesbubu.github.io/ai-weekly/
 
 若要用指令第一次啟用（來源設成 GitHub Actions）：
