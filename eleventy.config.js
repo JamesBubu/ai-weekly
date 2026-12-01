@@ -47,7 +47,7 @@ export default function (eleventyConfig) {
         if (token.type === "heading_open" && token.tag === "h1") {
           const inline = tokens[i + 1];
           if (!inline || inline.type !== "inline") continue;
-          if (!/^AI 週報 第 \d+ 期$/.test(inline.content.trim())) continue;
+          if (!/^(?:Before Ship|AI 週報) 第 \d+ 期$/.test(inline.content.trim())) continue;
           token.tag = "p";
           token.attrJoin("class", "visually-hidden");
           const close = tokens[i + 2];
