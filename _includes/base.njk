@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <title>{{ documentTitle or title }}</title>
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="https://jamesbubu.github.io{{ page.url | url }}">
@@ -13,10 +13,9 @@
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:url" content="https://jamesbubu.github.io{{ page.url | url }}">
-  <meta name="theme-color" content="#f3eee4">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
-  <link rel="preload" href="{{ '/fonts/noto-serif-tc-chinese-400.woff2' | url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/fonts/noto-serif-tc-latin-400.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/css/site.css' | url }}">
 </head>
 <body>
@@ -26,7 +25,7 @@
       {{ content | safe }}
     </main>
     <footer class="colophon">
-      <p>AI 週報</p>
+      <p><a href="{{ '/' | url }}">AI 週報</a></p>
     </footer>
   </div>
 </body>

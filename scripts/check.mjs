@@ -60,6 +60,7 @@ if (source.includes("狀態：草稿，供審稿") || issue.includes("狀態：�
   fail("第 0 期不應再出現「狀態：草稿，供審稿」");
 }
 
+if (!issue.includes("回目錄")) fail("第 0 期沒有回到目錄的連結");
 if (!issue.includes('href="/ai-weekly/"')) fail("第 0 期沒有回到首頁的連結");
 if ((issue.match(/<h1[\s>]/g) || []).length !== 1) fail("第 0 期應該只有一個可見層級的 h1");
 
@@ -71,13 +72,13 @@ if (issueDirs.length !== 1 || issueDirs[0] !== "0000-2026-11-30") {
   fail(`刊出的期數不對：${issueDirs.join(", ")}`);
 }
 
-for (const font of [
-  "fonts/noto-serif-tc-chinese-400.woff2",
-  "fonts/noto-serif-tc-chinese-600.woff2",
-  "fonts/noto-serif-tc-latin-400.woff2",
-  "fonts/OFL.txt",
-]) {
-  if (!fs.existsSync(path.join(site, font))) fail(`缺少字型檔 ${font}`);
+const css = read("css/site.css");
+if (!css.includes("PingFang TC") || !css.includes("Noto Sans TC") || !css.includes("Microsoft JhengHei")) {
+  fail("缺少系統黑體字型堆疊");
+}
+if (!css.includes("line-height: 1.8")) fail("內文行高不是 1.8");
+if (css.includes("noto-serif-tc") || index.includes("noto-serif-tc")) {
+  fail("不應再載入 Noto Serif TC");
 }
 
 if (!fs.existsSync(path.join(site, "404.html"))) fail("缺少 404.html");

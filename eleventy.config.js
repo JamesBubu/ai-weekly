@@ -1,23 +1,6 @@
-const fontFiles = {
-  "node_modules/@fontsource/noto-serif-tc/files/noto-serif-tc-chinese-traditional-400-normal.woff2":
-    "fonts/noto-serif-tc-chinese-400.woff2",
-  "node_modules/@fontsource/noto-serif-tc/files/noto-serif-tc-chinese-traditional-600-normal.woff2":
-    "fonts/noto-serif-tc-chinese-600.woff2",
-  "node_modules/@fontsource/noto-serif-tc/files/noto-serif-tc-latin-400-normal.woff2":
-    "fonts/noto-serif-tc-latin-400.woff2",
-  "node_modules/@fontsource/noto-serif-tc/files/noto-serif-tc-latin-600-normal.woff2":
-    "fonts/noto-serif-tc-latin-600.woff2",
-  "node_modules/@fontsource/noto-serif-tc/files/noto-serif-tc-latin-ext-400-normal.woff2":
-    "fonts/noto-serif-tc-latin-ext-400.woff2",
-  "node_modules/@fontsource/noto-serif-tc/files/noto-serif-tc-latin-ext-600-normal.woff2":
-    "fonts/noto-serif-tc-latin-ext-600.woff2",
-  "node_modules/@fontsource/noto-serif-tc/LICENSE": "fonts/OFL.txt",
-};
-
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("favicon.svg");
-  eleventyConfig.addPassthroughCopy(fontFiles);
 
   eleventyConfig.addFilter("neighbors", (issues, url) => {
     const list = issues || [];

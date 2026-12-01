@@ -3,7 +3,6 @@ layout: base.njk
 ---
 <header class="masthead masthead--issue">
   <a class="wordmark" href="{{ '/' | url }}">AI 週報</a>
-  <div class="rules" aria-hidden="true"></div>
   {% if displayTitle %}
     <p class="issue-no">第 {{ issueNumber }} 期</p>
     <p class="issue-date"><time datetime="{{ isoDate }}">{{ readableDate }}</time></p>
@@ -26,7 +25,7 @@ layout: base.njk
     {% else %}
       <span></span>
     {% endif %}
-    <a class="home" href="{{ '/' | url }}">目錄</a>
+    <a class="home" href="{{ '/' | url }}">回目錄</a>
     {% if neighbors.newer %}
       <a class="newer" href="{{ neighbors.newer.url | url }}">下一期</a>
     {% else %}
