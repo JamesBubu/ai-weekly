@@ -22,9 +22,9 @@ export default {
     documentTitle(data) {
       const issueNumber = issueNumberOf(data);
       const shown = customTitle(data) || themeLeadFrom(readRaw(data));
-      return shown ? `第 ${issueNumber} 期：${shown} · AI 週報` : `第 ${issueNumber} 期 · AI 週報`;
+      return shown ? `第 ${issueNumber} 期：${shown} · Before Ship` : `第 ${issueNumber} 期 · Before Ship`;
     },
-    description: (data) => themeLeadFrom(readRaw(data)) || "AI 週報",
+    description: (data) => themeLeadFrom(readRaw(data)) || "Before Ship：AI 落地實務，每週精選",
     ogType: () => "article",
     bannerSrc: (data) => bannerSrcFor(data),
   },

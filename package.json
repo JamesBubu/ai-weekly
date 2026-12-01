@@ -2,7 +2,7 @@
   "name": "ai-weekly",
   "private": true,
   "type": "module",
-  "description": "AI 週報靜態網站",
+  "description": "Before Ship：AI 落地實務，每週精選（靜態網站）",
   "engines": {
     "node": ">=20"
   },
