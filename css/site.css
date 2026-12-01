@@ -131,6 +131,26 @@ a {
   line-height: 1.5;
 }
 
+.hero {
+  margin: 1.15rem 0 0;
+}
+
+.banner,
+.toc-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--rule);
+}
+
+.toc-banner {
+  margin-bottom: 0.85rem;
+}
+
 .issue-title {
   margin: 0.85rem 0 0;
   font-size: 1.5rem;

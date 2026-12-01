@@ -13,6 +13,11 @@
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:url" content="https://jamesbubu.github.io{{ page.url | url }}">
+  {% if bannerSrc %}
+  <meta property="og:image" content="https://jamesbubu.github.io{{ bannerSrc | url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jamesbubu.github.io{{ bannerSrc | url }}">
+  {% endif %}
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">

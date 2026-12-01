@@ -18,6 +18,8 @@ https://jamesbubu.github.io/ai-weekly/
 
    不符合這個檔名的 Markdown 不會被建成頁面。
 
+   橫幅圖用同一個檔名，放在 `images/banners/NNNN-YYYY-MM-DD.jpg`（16:9）。沒有這張圖的期數不會留空框。若路徑不同，在 front matter 加上 `banner: images/banners/其他.jpg`。
+
 2. 期數和日期從檔名讀取，不必再寫進 front matter。檔名 `0001-2026-12-06.md` 會顯示成「第 1 期」和「2026年12月6日」。
 
    若要另外給標題，在檔案最上面加：

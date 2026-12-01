@@ -14,6 +14,9 @@ ogType: website
     {% for issue in collections.issues %}
       <li>
         <a href="{{ issue.url | url }}">
+          {% if issue.data.bannerSrc %}
+          <img class="toc-banner" src="{{ issue.data.bannerSrc | url }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          {% endif %}
           <p class="toc-meta">
             <span class="toc-no">第 {{ issue.data.issueNumber }} 期</span>
             <span class="toc-dot" aria-hidden="true">·</span>

@@ -12,6 +12,11 @@ layout: base.njk
     <p class="issue-date"><time datetime="{{ isoDate }}">{{ readableDate }}</time></p>
   {% endif %}
 </header>
+{% if bannerSrc %}
+<figure class="hero">
+  <img class="banner" src="{{ bannerSrc | url }}" alt="{{ displayTitle or ('第 ' ~ issueNumber ~ ' 期') }}" width="1280" height="720" loading="eager" decoding="async">
+</figure>
+{% endif %}
 
 <article class="prose">
   {{ content | safe }}

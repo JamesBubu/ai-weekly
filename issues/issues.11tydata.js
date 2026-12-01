@@ -1,4 +1,4 @@
-import { customTitle, issueNumberOf, parseSlug, readRaw, themeLeadFrom } from "../lib/issues.js";
+import { bannerSrcFor, customTitle, issueNumberOf, parseSlug, readRaw, themeLeadFrom } from "../lib/issues.js";
 
 export default {
   layout: "issue.njk",
@@ -26,5 +26,6 @@ export default {
     },
     description: (data) => themeLeadFrom(readRaw(data)) || "AI 週報",
     ogType: () => "article",
+    bannerSrc: (data) => bannerSrcFor(data),
   },
 };
