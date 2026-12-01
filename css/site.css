@@ -242,10 +242,10 @@ a:focus-visible {
 }
 
 .prose h2 {
-  margin: 2.5rem 0 0.85rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--rule);
-  font-size: 1.35rem;
+  margin: 2.9rem 0 1rem;
+  padding-top: 1.4rem;
+  border-top: 2px solid var(--ink);
+  font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: 0;
@@ -253,11 +253,19 @@ a:focus-visible {
 }
 
 .prose h3 {
-  margin: 1.7rem 0 0.45rem;
-  font-size: 1.15rem;
+  margin: 2.25rem 0 0.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.25rem;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.45;
   letter-spacing: 0;
+}
+
+.prose h2 + h3 {
+  margin-top: 0.95rem;
+  padding-top: 0;
+  border-top: none;
 }
 
 .prose a {
@@ -435,7 +443,18 @@ a:focus-visible {
   }
 
   .prose h2 {
-    font-size: 1.25rem;
+    font-size: 1.28rem;
+  }
+
+  .prose h3 {
+    font-size: 1.18rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+  }
+
+  .prose h2 + h3 {
+    margin-top: 0.85rem;
+    padding-top: 0;
   }
 }
 
