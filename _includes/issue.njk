@@ -2,7 +2,12 @@
 layout: base.njk
 ---
 <header class="masthead masthead--issue">
-  <a class="wordmark" href="{{ '/' | url }}">Before Ship</a>
+  <a class="wordmark wordmark--logo" href="{{ '/' | url }}">
+    <picture>
+      <source srcset="{{ '/images/brand/the-harness-logo-dark.png' | url }}" media="(prefers-color-scheme: dark)">
+      <img class="logo logo--small" src="{{ '/images/brand/the-harness-logo.png' | url }}" alt="The Harness" width="728" height="430">
+    </picture>
+  </a>
   {% if displayTitle %}
     <p class="issue-no">第 {{ issueNumber }} 期</p>
     <p class="issue-date"><time datetime="{{ isoDate }}">{{ readableDate }}</time></p>

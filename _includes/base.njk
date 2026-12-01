@@ -7,20 +7,22 @@
   <title>{{ documentTitle or title }}</title>
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="https://jamesbubu.github.io{{ page.url | url }}">
-  <meta property="og:site_name" content="Before Ship">
+  <meta property="og:site_name" content="The Harness">
   <meta property="og:title" content="{{ documentTitle or title }}">
   <meta property="og:description" content="{{ description }}">
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:url" content="https://jamesbubu.github.io{{ page.url | url }}">
-  {% if bannerSrc %}
-  <meta property="og:image" content="https://jamesbubu.github.io{{ bannerSrc | url }}">
+  {% set ogImg = bannerSrc or (('/' ~ ogImage) if ogImage else '') %}
+  {% if ogImg %}
+  <meta property="og:image" content="https://jamesbubu.github.io{{ ogImg | url }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://jamesbubu.github.io{{ bannerSrc | url }}">
+  <meta name="twitter:image" content="https://jamesbubu.github.io{{ ogImg | url }}">
   {% endif %}
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/images/brand/apple-touch-icon.png' | url }}">
   <link rel="stylesheet" href="{{ '/css/site.css' | url }}">
 </head>
 <body>
@@ -30,7 +32,7 @@
       {{ content | safe }}
     </main>
     <footer class="colophon">
-      <p><a href="{{ '/' | url }}">Before Ship</a> · AI 落地實務，每週精選</p>
+      <p><a href="{{ '/' | url }}">The Harness</a> · 模型之外，讓 AI 真正落地的那一層</p>
     </footer>
   </div>
 </body>

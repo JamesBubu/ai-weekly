@@ -1,12 +1,17 @@
 ---
 layout: base.njk
-title: 找不到這一頁 · Before Ship
+title: 找不到這一頁 · The Harness
 description: 這一篇不在目錄裡。
 permalink: /404.html
 eleventyExcludeFromCollections: true
 ---
 <header class="masthead masthead--issue">
-  <a class="wordmark" href="{{ '/' | url }}">Before Ship</a>
+  <a class="wordmark wordmark--logo" href="{{ '/' | url }}">
+    <picture>
+      <source srcset="{{ '/images/brand/the-harness-logo-dark.png' | url }}" media="(prefers-color-scheme: dark)">
+      <img class="logo logo--small" src="{{ '/images/brand/the-harness-logo.png' | url }}" alt="The Harness" width="728" height="430">
+    </picture>
+  </a>
   <h1 class="issue-title">找不到這一頁</h1>
 </header>
 <p class="empty">這一篇不在目錄裡。</p>

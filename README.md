@@ -1,6 +1,6 @@
-# Before Ship
+# The Harness
 
-AI 落地實務，每週精選。
+模型之外，讓 AI 真正落地的那一層。
 
 用 [Eleventy](https://www.11ty.dev/) 把 `issues/` 裡的 Markdown 做成靜態網站，部署在 GitHub Pages：
 
@@ -34,7 +34,7 @@ https://jamesbubu.github.io/ai-weekly/
 
 3. 正文建議從 `## 本週主題` 寫起。首頁每一列會顯示期數、日期，以及標題。沒有另設 `title` 時，改用「本週主題」的第一句（到第一個 `。`、`！` 或 `？` 為止）。
 
-4. 內文用一般 Markdown 即可（`##`、`###`、清單、連結、引言）。若第一個一級標題正好是 `Before Ship 第 N 期`（舊寫法 `AI 週報 第 N 期` 也可以），內頁刊頭會自己顯示期號，不把這行再重複成大標。
+4. 內文用一般 Markdown 即可（`##`、`###`、清單、連結、引言）。若第一個一級標題正好是 `The Harness 第 N 期`（舊寫法 `Before Ship 第 N 期`、`AI 週報 第 N 期` 也可以），內頁刊頭會自己顯示期號，不把這行再重複成大標。
 
 5. 提交並推上 `main`。GitHub Actions 會建置，並用 `actions/deploy-pages` 部署到 GitHub Pages。
 

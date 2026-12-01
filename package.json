@@ -2,7 +2,7 @@
   "name": "ai-weekly",
   "private": true,
   "type": "module",
-  "description": "Before Ship：AI 落地實務，每週精選（靜態網站）",
+  "description": "The Harness：模型之外，讓 AI 真正落地的那一層（靜態網站）",
   "engines": {
     "node": ">=20"
   },

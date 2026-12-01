@@ -1,12 +1,18 @@
 ---
 layout: base.njk
-title: Before Ship
-description: AI 落地實務，每週精選。
+title: The Harness
+description: 模型之外，讓 AI 真正落地的那一層。
+ogImage: images/brand/og-home.jpg
 ogType: website
 ---
 <header class="masthead masthead--home">
-  <h1 class="wordmark">Before Ship</h1>
-  <p class="tagline">AI 落地實務，每週精選</p>
+  <h1 class="wordmark wordmark--logo">
+    <picture>
+      <source srcset="{{ '/images/brand/the-harness-logo-dark.png' | url }}" media="(prefers-color-scheme: dark)">
+      <img class="logo logo--home" src="{{ '/images/brand/the-harness-logo.png' | url }}" alt="The Harness" width="728" height="430">
+    </picture>
+  </h1>
+  <p class="tagline">模型之外，讓 AI 真正落地的那一層</p>
 </header>
 
 {% if collections.issues.length %}

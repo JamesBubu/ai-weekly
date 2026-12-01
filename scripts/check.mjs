@@ -72,14 +72,19 @@ const css = read("css/site.css");
 if (!fs.existsSync(path.join(site, "404.html"))) fail("缺少 404.html");
 
 // 刊名
-const siteName = "Before Ship";
-const subtitle = "AI 落地實務，每週精選";
-if (!index.includes(`<title>${siteName}</title>`)) fail("首頁 <title> 應為 Before Ship");
-if (!index.includes(`<h1 class="wordmark">${siteName}</h1>`)) fail("首頁刊名不是 Before Ship");
+const siteName = "The Harness";
+const subtitle = "模型之外，讓 AI 真正落地的那一層";
+if (!index.includes(`<title>${siteName}</title>`)) fail("首頁 <title> 應為 The Harness");
+if (!/<h1 class="wordmark wordmark--logo">[\s\S]*?alt="The Harness"[\s\S]*?<\/h1>/.test(index)) fail("首頁刊頭應是 alt=\"The Harness\" 的 logo");
+for (const f of ["images/brand/the-harness-logo.png", "images/brand/the-harness-logo-dark.png", "images/brand/apple-touch-icon.png", "images/brand/og-home.jpg"]) {
+  if (!fs.existsSync(path.join(site, f))) fail(`缺少品牌圖檔 ${f}`);
+}
+if (!index.includes('property="og:image" content="https://jamesbubu.github.io/ai-weekly/images/brand/og-home.jpg"')) fail("首頁 og:image 應為 logo");
+const oldNames = ["AI 週報", "Before Ship"];
 if (!index.includes(`<p class="tagline">${subtitle}</p>`)) fail("首頁缺少副標");
 const notFound = read("404.html");
 for (const [name, html] of [["首頁", index], ["404", notFound]]) {
-  if (html.includes("AI 週報")) fail(`${name}還有舊刊名「AI 週報」`);
+  for (const old of oldNames) if (html.includes(old)) fail(`${name}還有舊刊名「${old}」`);
   if (!html.includes(`property="og:site_name" content="${siteName}"`)) fail(`${name}的 og:site_name 不對`);
 }
 
@@ -117,9 +122,10 @@ issues.forEach((it, i) => {
   }
 
   if (!html.includes('lang="zh-Hant-TW"')) fail(`${label}缺少 lang=zh-Hant-TW`);
-  if (html.includes("AI 週報")) fail(`${label}還有舊刊名「AI 週報」`);
-  if (!/<title>第 \d+ 期[^<]* · Before Ship<\/title>/.test(html)) fail(`${label}的 <title> 應以「· Before Ship」結尾`);
-  if (!html.includes('property="og:site_name" content="Before Ship"')) fail(`${label}的 og:site_name 不對`);
+  for (const old of oldNames) if (html.includes(old)) fail(`${label}還有舊刊名「${old}」`);
+  if (!html.includes('alt="The Harness"')) fail(`${label}刊頭缺少 The Harness logo`);
+  if (!/<title>第 \d+ 期[^<]* · The Harness<\/title>/.test(html)) fail(`${label}的 <title> 應以「· The Harness」結尾`);
+  if (!html.includes('property="og:site_name" content="The Harness"')) fail(`${label}的 og:site_name 不對`);
   if (!html.includes(`${base}/css/site.css`)) fail(`${label}樣式表沒有加上 /ai-weekly/ base path`);
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail(`${label}應該只有一個可見層級的 h1`);
   if (!html.includes("回目錄") || !html.includes(`href="${base}/"`)) fail(`${label}沒有回到目錄的連結`);
