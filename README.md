@@ -54,7 +54,7 @@ npm run build
 npm run check
 ```
 
-產出在 `_site/`。`npm run check` 會確認首頁、第 0 期與 base path `/ai-weekly/`。
+產出在 `_site/`。`npm run check` 會檢查 `issues/` 裡的每一期：頁面有建出來、有橫幅與 og:image、上一期／下一期連結正確、首頁依新到舊列出全部期數、base path `/ai-weekly/`，以及正文不含「讀不到」這類作業說明。新增一期不必改這支腳本。
 
 ## 啟用 GitHub Pages
 
