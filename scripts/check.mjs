@@ -22,7 +22,7 @@ function read(rel) {
 
 const source = fs.readFileSync(path.join(root, "issues/0000-2026-11-30.md"), "utf8");
 const lead = themeLeadFrom(source);
-const expectedLead = "代理人正在從「會寫」變成「要營運」。";
+const expectedLead = "寫程式已經不是瓶頸，驗證才是。";
 if (lead !== expectedLead) fail(`本週主題第一句不對：${lead}`);
 
 const index = read("index.html");
@@ -41,16 +41,23 @@ if (!index.includes('href="/ai-weekly/issues/0000-2026-11-30/"')) {
 }
 
 const phrases = [
+  "驗證，才是新的瓶頸",
+  "Anthropic 把 API 遷到 Rust，讓正式環境當驗證器",
+  "pstack：Lauren Tan 每天在用的工程 skills",
   "用程式呼叫 MCP，別把工具定義整包塞進上下文",
-  "本期「新聞與觀點」從缺。",
+  "一週合併 100 個 PR，靠的是一個一個解瓶頸",
   "批判思考不會自動發生",
   "Uber 怎麼評測每月超過 100 萬次的 skill 呼叫",
-  "You may offload the work and much of the auditing, but not the accountability.",
-  "A loop makes a unit of work correct without you.",
-  "https://www.anthropic.com/research/code-execution-with-mcp",
-  "迴圈把單元做對，圖決定有哪些單元",
+  "Verification, not generation, had become the bottleneck.",
+  "https://www.anthropic.com/research/migrating-api-to-rust",
+  "https://github.com/cursor/plugins/tree/main/pstack",
   "工作可以交出去，責任不能。",
 ];
+
+const banned = ["讀不到", "依官方原文整理", "無法核對", "本期「新聞與觀點」從缺"];
+for (const phrase of banned) {
+  if (source.includes(phrase)) fail(`第 0 期不應出現作業說明：${phrase}`);
+}
 
 for (const phrase of phrases) {
   if (!issue.includes(phrase)) fail(`第 0 期頁面缺少原文：${phrase}`);
@@ -90,15 +97,15 @@ const bannerFile = "images/banners/0000-2026-11-30.jpg";
 const bannerPath = "/ai-weekly/images/banners/0000-2026-11-30.jpg";
 const bannerAbsolute = `https://jamesbubu.github.io${bannerPath}`;
 if (!fs.existsSync(path.join(site, bannerFile))) fail("橫幅沒有複製到建置輸出");
-if (!issue.includes(`src="${bannerPath}"`)) fail("第 0 期沒有加上 /ai-weekly/ 橫幅路徑");
+if (!issue.includes(`src="${bannerPath}`)) fail("第 0 期沒有加上 /ai-weekly/ 橫幅路徑");
 if (!issue.includes('loading="eager"')) fail("內頁橫幅應立即載入");
 if (!issue.includes('width="1280"') || !issue.includes('height="720"')) fail("橫幅缺少寬高");
-if (!issue.includes(`property="og:image" content="${bannerAbsolute}"`)) fail("缺少 og:image");
+if (!issue.includes(`property="og:image" content="${bannerAbsolute}`)) fail("缺少 og:image");
 if (!issue.includes('name="twitter:card" content="summary_large_image"')) fail("缺少 twitter:card");
 if (!issue.includes('property="og:title"') || !issue.includes('property="og:description"')) {
   fail("缺少 og:title 或 og:description");
 }
-if (!index.includes(`src="${bannerPath}"`) || !index.includes('loading="lazy"')) {
+if (!index.includes(`src="${bannerPath}`) || !index.includes('loading="lazy"')) {
   fail("首頁縮圖沒有懶載入");
 }
 
