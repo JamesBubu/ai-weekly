@@ -86,6 +86,22 @@ if (css.includes("noto-serif-tc") || index.includes("noto-serif-tc")) {
 
 if (!fs.existsSync(path.join(site, "404.html"))) fail("缺少 404.html");
 
+const bannerFile = "images/banners/0000-2026-11-30.jpg";
+const bannerPath = "/ai-weekly/images/banners/0000-2026-11-30.jpg";
+const bannerAbsolute = `https://jamesbubu.github.io${bannerPath}`;
+if (!fs.existsSync(path.join(site, bannerFile))) fail("橫幅沒有複製到建置輸出");
+if (!issue.includes(`src="${bannerPath}"`)) fail("第 0 期沒有加上 /ai-weekly/ 橫幅路徑");
+if (!issue.includes('loading="eager"')) fail("內頁橫幅應立即載入");
+if (!issue.includes('width="1280"') || !issue.includes('height="720"')) fail("橫幅缺少寬高");
+if (!issue.includes(`property="og:image" content="${bannerAbsolute}"`)) fail("缺少 og:image");
+if (!issue.includes('name="twitter:card" content="summary_large_image"')) fail("缺少 twitter:card");
+if (!issue.includes('property="og:title"') || !issue.includes('property="og:description"')) {
+  fail("缺少 og:title 或 og:description");
+}
+if (!index.includes(`src="${bannerPath}"`) || !index.includes('loading="lazy"')) {
+  fail("首頁縮圖沒有懶載入");
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
