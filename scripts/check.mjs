@@ -41,15 +41,15 @@ if (!index.includes('href="/ai-weekly/issues/0000-2026-11-30/"')) {
 }
 
 const phrases = [
-  "用程式呼叫 MCP，而不是把工具定義整包塞進上下文",
-  "本期「新聞與觀點」無條目，該欄從缺。",
+  "用程式呼叫 MCP，別把工具定義整包塞進上下文",
+  "本期「新聞與觀點」從缺。",
   "批判思考不會自動發生",
-  "Uber 怎麼評測一個月超過 100 萬次的 skill 呼叫",
+  "Uber 怎麼評測每月超過 100 萬次的 skill 呼叫",
   "You may offload the work and much of the auditing, but not the accountability.",
   "A loop makes a unit of work correct without you.",
-  "Find the smallest set of high-signal tokens that maximize the likelihood of your desired outcome.",
   "https://www.anthropic.com/research/code-execution-with-mcp",
-  "迴圈把一個單元做對，圖決定該有哪些單元",
+  "迴圈把單元做對，圖決定有哪些單元",
+  "工作可以交出去，責任不能。",
 ];
 
 for (const phrase of phrases) {
@@ -58,6 +58,9 @@ for (const phrase of phrases) {
 
 if (source.includes("狀態：草稿，供審稿") || issue.includes("狀態：草稿，供審稿")) {
   fail("第 0 期不應再出現「狀態：草稿，供審稿」");
+}
+if (issue.includes("模型已經很少出一眼就能看出的錯")) {
+  fail("舊的長摘要還在頁面上");
 }
 
 if (!issue.includes("回目錄")) fail("第 0 期沒有回到目錄的連結");
