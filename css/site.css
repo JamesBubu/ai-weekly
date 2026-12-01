@@ -97,6 +97,26 @@ a {
   text-decoration: none;
 }
 
+.wordmark--logo {
+  display: block;
+  line-height: 0;
+}
+
+.logo {
+  display: block;
+  height: auto;
+}
+
+.logo--home {
+  width: min(17rem, 72%);
+  margin-left: -0.35rem;
+}
+
+.logo--small {
+  width: 7rem;
+  margin-left: -0.2rem;
+}
+
 .masthead--issue .wordmark {
   display: inline-block;
   font-size: 1rem;
